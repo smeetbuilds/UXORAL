@@ -1,0 +1,84 @@
+# Uxoral - Creative Agency Website
+
+## Overview
+
+This is a creative agency portfolio website for "Uxoral" - a European Creative Agency focused on commerce and e-commerce solutions. The project is a full-stack TypeScript application with a React frontend and Express backend, designed as a modern, animated single-page marketing website showcasing the agency's services, work portfolio, and testimonials.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React 18 with TypeScript
+- **Routing**: Wouter (lightweight React router)
+- **State Management**: TanStack React Query for server state
+- **Styling**: Tailwind CSS with CSS custom properties for theming
+- **UI Components**: shadcn/ui component library (New York style variant)
+- **Animations**: Framer Motion for scroll-based animations and transitions
+- **Build Tool**: Vite with hot module replacement
+
+The frontend follows a component-based architecture with:
+- Page components in `client/src/pages/`
+- Section components in `client/src/components/sections/` (Hero, Header, Footer, etc.)
+- Reusable UI primitives in `client/src/components/ui/` (shadcn/ui components)
+- Custom hooks in `client/src/hooks/`
+- Utility functions and API client in `client/src/lib/`
+
+### Backend Architecture
+- **Framework**: Express 5 on Node.js
+- **Language**: TypeScript with tsx for development
+- **API Design**: RESTful endpoints prefixed with `/api`
+- **Static Serving**: Production builds served from `dist/public`
+
+The server uses a simple modular structure:
+- `server/index.ts` - Main entry point with middleware setup
+- `server/routes.ts` - API route registration
+- `server/storage.ts` - Data access layer with in-memory storage interface
+- `server/vite.ts` - Vite dev server integration for development
+- `server/static.ts` - Static file serving for production
+
+### Data Layer
+- **ORM**: Drizzle ORM with PostgreSQL dialect
+- **Schema**: Defined in `shared/schema.ts` using Drizzle's schema builder
+- **Validation**: Zod schemas generated from Drizzle schemas via drizzle-zod
+- **Storage Pattern**: Interface-based storage abstraction (`IStorage`) allowing easy swap between in-memory and database implementations
+
+Current schema includes a basic `users` table with id, username, and password fields. The storage layer currently uses in-memory implementation (`MemStorage`) but is designed to be easily switched to PostgreSQL.
+
+### Build System
+- **Development**: Vite dev server with HMR proxied through Express
+- **Production Build**: Custom build script using esbuild for server bundling and Vite for client
+- **Database Migrations**: Drizzle Kit for schema management (`npm run db:push`)
+
+## External Dependencies
+
+### Database
+- **PostgreSQL**: Required for production (configured via `DATABASE_URL` environment variable)
+- **Drizzle Kit**: Database migration tooling
+- **connect-pg-simple**: PostgreSQL session store (available but not currently used)
+
+### UI/Animation Libraries
+- **Radix UI**: Headless UI primitives (used extensively by shadcn/ui)
+- **Framer Motion**: Animation library for scroll effects and transitions
+- **Embla Carousel**: Carousel component foundation
+- **Lucide React**: Icon library
+
+### Styling
+- **Tailwind CSS**: Utility-first CSS framework
+- **class-variance-authority**: Component variant management
+- **tailwind-merge**: Utility class deduplication
+
+### Form Handling
+- **React Hook Form**: Form state management
+- **Zod**: Schema validation
+- **@hookform/resolvers**: Zod integration for React Hook Form
+
+### Replit-Specific Integrations
+- **@replit/vite-plugin-runtime-error-modal**: Development error overlay
+- **@replit/vite-plugin-cartographer**: Development tooling (dev only)
+- **@replit/vite-plugin-dev-banner**: Development banner (dev only)
+
+### Fonts
+- **Google Fonts**: Inter font family loaded via CDN in `client/index.html`
