@@ -1,85 +1,37 @@
-import { useEffect, useRef, useState, useCallback } from "react";
-import { motion, useInView, AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView, animate } from "framer-motion";
 import futuristicHelmet from "@/assets/images/futuristic-helmet.webp";
 import testimonial1 from "@/assets/images/testimonial-1.webp";
 import testimonial2 from "@/assets/images/testimonial-2.webp";
 import testimonial3 from "@/assets/images/testimonial-3.webp";
 
-function AnimatedDigit({ digit, delay = 0 }: { digit: string; delay?: number }) {
-  const targetDigit = parseInt(digit) || 0;
-  const [displayDigit, setDisplayDigit] = useState(targetDigit);
-  const [isSpinning, setIsSpinning] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
-  const hasStarted = useRef(false);
-
-  const startAnimation = useCallback(() => {
-    if (hasStarted.current) return;
-    hasStarted.current = true;
-    setIsSpinning(true);
-
-    const totalSpins = 15 + Math.floor(Math.random() * 10);
-    let spinCount = 0;
-    let currentInterval = 40;
-
-    const spin = () => {
-      spinCount++;
-      setDisplayDigit(prev => (prev + 1) % 10);
-
-      if (spinCount >= totalSpins) {
-        setDisplayDigit(targetDigit);
-        setIsSpinning(false);
-        return;
-      }
-
-      // Ease out - slow down towards the end
-      if (spinCount > totalSpins - 6) {
-        currentInterval += 25;
-      } else if (spinCount > totalSpins - 10) {
-        currentInterval += 10;
-      }
-
-      setTimeout(spin, currentInterval);
-    };
-
-    setTimeout(spin, delay);
-  }, [targetDigit, delay]);
+function SmoothCounter({ value, isActive, delay = 0 }: { value: number; isActive: boolean; delay?: number }) {
+  const [displayValue, setDisplayValue] = useState(0);
+  const hasAnimated = useRef(false);
 
   useEffect(() => {
-    if (isInView) {
-      startAnimation();
+    if (isActive && !hasAnimated.current) {
+      hasAnimated.current = true;
+      
+      const timeout = setTimeout(() => {
+        animate(0, value, {
+          duration: 2,
+          ease: [0.16, 1, 0.3, 1],
+          onUpdate: (latest) => {
+            setDisplayValue(Math.round(latest));
+          },
+        });
+      }, delay);
+      
+      return () => clearTimeout(timeout);
     }
-  }, [isInView, startAnimation]);
+  }, [isActive, value, delay]);
 
-  return (
-    <div 
-      ref={ref} 
-      className="relative h-[1.1em] w-[0.65em] overflow-hidden"
-    >
-      <AnimatePresence mode="popLayout">
-        <motion.span
-          key={displayDigit}
-          initial={{ y: isSpinning ? "-100%" : 0, opacity: isSpinning ? 0.6 : 1, scale: isSpinning ? 0.9 : 1 }}
-          animate={{ y: 0, opacity: 1, scale: 1 }}
-          exit={{ y: "100%", opacity: 0.3, scale: 0.85 }}
-          transition={{ 
-            duration: isSpinning ? 0.06 : 0.3,
-            ease: isSpinning ? "linear" : [0.34, 1.56, 0.64, 1]
-          }}
-          className="absolute inset-0 flex items-center justify-center font-bold"
-          style={{
-            textShadow: isSpinning ? "0 2px 8px rgba(0,0,0,0.1)" : "none"
-          }}
-        >
-          {displayDigit}
-        </motion.span>
-      </AnimatePresence>
-    </div>
-  );
+  return <span>{displayValue}</span>;
 }
 
-function AnimatedNumber({ value, suffix = "", testId }: { value: string; suffix?: string; testId?: string }) {
-  const digits = value.split("");
+function AnimatedNumber({ value, suffix = "", testId, delay = 0, isActive }: { value: string; suffix?: string; testId?: string; delay?: number; isActive: boolean }) {
+  const numericValue = parseInt(value) || 0;
   
   return (
     <div 
@@ -87,13 +39,11 @@ function AnimatedNumber({ value, suffix = "", testId }: { value: string; suffix?
       style={{ fontFamily: "Inter, sans-serif" }}
       data-testid={testId}
     >
-      {digits.map((digit, i) => (
-        <AnimatedDigit key={i} digit={digit} delay={i * 120} />
-      ))}
+      <SmoothCounter value={numericValue} isActive={isActive} delay={delay} />
       <motion.span 
-        initial={{ opacity: 0, x: -10 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 0.8 + digits.length * 0.1, duration: 0.4 }}
+        initial={{ opacity: 0, scale: 0.8 }}
+        animate={isActive ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
+        transition={{ delay: 2 + delay / 1000, duration: 0.4, ease: [0.34, 1.56, 0.64, 1] }}
         className="text-2xl sm:text-3xl md:text-4xl font-bold ml-0.5 sm:ml-1"
         style={{ color: "#FF531F" }}
         data-testid={testId ? `${testId}-suffix` : undefined}
@@ -105,13 +55,14 @@ function AnimatedNumber({ value, suffix = "", testId }: { value: string; suffix?
 }
 
 export function Stats() {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const statsGridRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(statsGridRef, { once: true, margin: "-50px" });
 
   return (
     <section 
       id="about" 
-      ref={ref} 
+      ref={sectionRef} 
       className="py-12 sm:py-16 md:py-24 lg:py-32 px-4 md:px-8 bg-white"
       style={{ fontFamily: "Inter, sans-serif" }}
     >
@@ -158,7 +109,7 @@ export function Stats() {
         </p>
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 lg:gap-12">
+        <div ref={statsGridRef} className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 lg:gap-12">
           {/* Client Satisfaction */}
           <motion.div
             initial={{ opacity: 0, y: 40 }}
@@ -167,7 +118,7 @@ export function Stats() {
             className="relative"
             data-testid="stat-client-satisfaction"
           >
-            <AnimatedNumber value="94" suffix="%" testId="number-satisfaction" />
+            <AnimatedNumber value="94" suffix="%" testId="number-satisfaction" delay={0} isActive={isInView} />
             <p className="text-gray-500 mt-2 sm:mt-3 text-base sm:text-lg">Client Satisfaction</p>
           </motion.div>
 
@@ -187,7 +138,7 @@ export function Stats() {
                 data-testid="img-futuristic-helmet"
               />
             </div>
-            <AnimatedNumber value="240" suffix="+" testId="number-awards" />
+            <AnimatedNumber value="240" suffix="+" testId="number-awards" delay={200} isActive={isInView} />
             <p className="text-gray-500 mt-2 sm:mt-3 text-base sm:text-lg">Global Awards & Features</p>
             <p className="text-xs sm:text-sm text-gray-400 mt-1.5 sm:mt-2" data-testid="text-awards-description">
               250+ testimonial with trusted by YC-backed, VC-funded, a16z, Sequoia
@@ -202,7 +153,7 @@ export function Stats() {
             className="relative"
             data-testid="stat-global-projects"
           >
-            <AnimatedNumber value="54" suffix="K+" testId="number-projects" />
+            <AnimatedNumber value="54" suffix="K+" testId="number-projects" delay={400} isActive={isInView} />
             <p className="text-gray-500 mt-2 sm:mt-3 text-base sm:text-lg">Global Project</p>
             <a 
               href="#contact"
