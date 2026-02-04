@@ -4,6 +4,17 @@
 
 This is a creative agency portfolio website for "Uxoral" - a European Creative Agency focused on commerce and e-commerce solutions. The project is a full-stack TypeScript application with a React frontend and Express backend, designed as a modern, animated single-page marketing website showcasing the agency's services, work portfolio, and testimonials.
 
+This is a pixel-perfect clone of the reference website at https://uxoral.webflow.io/.
+
+## Recent Changes (Feb 2026)
+
+- Rebuilt Hero section with 4-image layout (helmet, chocolate, woman in center, sunglasses), UXORAL background text, and letter-spacing scroll animation
+- Implemented Stats section with slot-machine style rolling number animations (94%, 240+, 54K+)
+- Created Featured Work section with 3 project cards (Oster, Roland, Reddit) with hover effects
+- Built Creative Services section with 5 interactive tabs and AnimatePresence transitions
+- Added Work Process section with 4 animated step cards
+- Implemented Testimonials carousel with navigation controls
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.

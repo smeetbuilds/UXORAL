@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform, useMotionValueEvent } from "framer-motion";
+import { useState } from "react";
 import heroImage1 from "@/assets/images/hero-image-1.webp";
 import heroImage2 from "@/assets/images/hero-image-2.webp";
 import heroImage3 from "@/assets/images/hero-image-3.webp";
@@ -11,6 +12,8 @@ import clutchLogo from "@/assets/images/clutch-logo.webp";
 
 export function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [spacing, setSpacing] = useState(0);
+  
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end start"],
@@ -21,17 +24,15 @@ export function Hero() {
   const imageScale = useTransform(scrollYProgress, [0, 0.4], [1, 0.85]);
   const imageY = useTransform(scrollYProgress, [0, 0.4], [0, 80]);
 
-  const [spacing, setSpacing] = useState(0);
-
-  useEffect(() => {
-    const unsubscribe = letterSpacing.on("change", (v) => setSpacing(v));
-    return () => unsubscribe();
-  }, [letterSpacing]);
+  useMotionValueEvent(letterSpacing, "change", (latest) => {
+    setSpacing(latest);
+  });
 
   return (
     <section
       ref={containerRef}
       className="relative min-h-[110vh] flex flex-col items-center justify-start pt-20 md:pt-28 overflow-hidden bg-background"
+      style={{ position: "relative" }}
       data-testid="section-hero"
     >
       {/* Background UXORAL text */}
