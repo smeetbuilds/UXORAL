@@ -50,23 +50,23 @@ export function CreativeServices() {
     <section 
       id="services" 
       ref={ref} 
-      className="py-20 md:py-32 px-4 md:px-8 bg-white"
+      className="py-12 sm:py-16 md:py-24 lg:py-32 px-4 md:px-8 bg-white"
       style={{ fontFamily: "Inter, sans-serif" }}
     >
       <div className="max-w-7xl mx-auto">
-        <div className="mb-12 md:mb-16">
-          <span className="text-sm text-gray-400 mb-4 block" data-testid="text-services-label">
+        <div className="mb-8 sm:mb-12 md:mb-16">
+          <span className="text-xs sm:text-sm text-gray-400 mb-3 sm:mb-4 block" data-testid="text-services-label">
             // Featured Work
           </span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-black" data-testid="text-services-heading">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-4 sm:mb-6 text-black" data-testid="text-services-heading">
             Creative Services
           </h2>
-          <p className="text-gray-500 max-w-2xl" data-testid="text-services-description">
+          <p className="text-sm sm:text-base text-gray-500 max-w-2xl" data-testid="text-services-description">
             We build the next in commerce on Shopify. From strategy to design, development to retention, we've got you covered. 9+ years of experience, 200+ stores launched, 60+ experts and we're your partner from discovery to launch and beyond.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-16">
           {/* Tabs - Left Side */}
           <div className="flex flex-col gap-1">
             {services.map((service, i) => (
@@ -76,17 +76,17 @@ export function CreativeServices() {
                 animate={isInView ? { opacity: 1, x: 0 } : {}}
                 transition={{ delay: i * 0.1 }}
                 onClick={() => setActiveTab(service.id)}
-                className={`flex items-center gap-4 p-4 rounded-xl text-left transition-colors ${
+                className={`flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-lg sm:rounded-xl text-left transition-colors ${
                   activeTab === service.id ? "bg-gray-100" : "hover:bg-gray-50"
                 }`}
                 data-testid={`button-service-${service.id}`}
               >
-                <span className={`text-sm font-medium min-w-[28px] ${
+                <span className={`text-xs sm:text-sm font-medium min-w-[24px] sm:min-w-[28px] ${
                   activeTab === service.id ? "text-[#FF531F]" : "text-gray-400"
                 }`}>
                   {service.number}
                 </span>
-                <span className={`text-lg md:text-xl lg:text-2xl font-semibold ${
+                <span className={`text-base sm:text-lg md:text-xl lg:text-2xl font-semibold ${
                   activeTab === service.id ? "text-black" : "text-gray-400"
                 }`}>
                   {service.title}
@@ -103,14 +103,14 @@ export function CreativeServices() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.3 }}
-              className="bg-gray-50 rounded-2xl p-6 md:p-8"
+              className="bg-gray-50 rounded-xl sm:rounded-2xl p-4 sm:p-6 md:p-8"
               data-testid="panel-service-content"
             >
-              <div className="flex flex-wrap gap-2 mb-6">
+              <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-4 sm:mb-6">
                 {activeService?.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-3 py-1.5 text-xs font-medium bg-white rounded-full border border-gray-200 text-gray-700"
+                    className="px-2 py-1 sm:px-3 sm:py-1.5 text-[10px] sm:text-xs font-medium bg-white rounded-full border border-gray-200 text-gray-700"
                     data-testid={`tag-service-${tag.toLowerCase().replace(/\s+/g, '-')}`}
                   >
                     {tag}
@@ -118,17 +118,17 @@ export function CreativeServices() {
                 ))}
               </div>
 
-              <p className="text-gray-500 mb-8 leading-relaxed" data-testid="text-service-description">
+              <p className="text-sm sm:text-base text-gray-500 mb-6 sm:mb-8 leading-relaxed" data-testid="text-service-description">
                 {activeService?.description}
               </p>
 
               <a 
                 href="#contact"
-                className="inline-flex items-center gap-2 text-[#FF531F] font-medium hover:underline"
+                className="inline-flex items-center gap-2 text-[#FF531F] font-medium hover:underline text-sm sm:text-base"
                 data-testid="link-learn-more"
               >
                 Learn More
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="sm:w-4 sm:h-4">
                   <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </a>

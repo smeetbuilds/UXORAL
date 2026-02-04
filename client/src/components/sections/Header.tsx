@@ -7,30 +7,30 @@ export function Header() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 md:px-8 py-4 md:py-6">
+      <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-3 sm:px-4 md:px-8 py-3 sm:py-4 md:py-6">
         {/* Menu Button - Orange pill with dots */}
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          className="flex items-center gap-2 bg-[#FF531F] text-white px-4 py-2.5 rounded-full font-medium text-sm hover:bg-[#e64a1a] transition-colors"
+          className="flex items-center gap-1.5 sm:gap-2 bg-[#FF531F] text-white px-3 sm:px-4 py-2 sm:py-2.5 rounded-full font-medium text-xs sm:text-sm hover:bg-[#e64a1a] transition-colors"
           style={{ fontFamily: "Inter, sans-serif" }}
           data-testid="button-menu"
         >
-          <span className="flex items-center gap-1">
-            <span className="w-2 h-2 bg-white rounded-full"></span>
-            <span className="w-2 h-2 bg-white rounded-full"></span>
+          <span className="flex items-center gap-0.5 sm:gap-1">
+            <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-white rounded-full"></span>
+            <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-white rounded-full"></span>
           </span>
-          Menu
+          <span className="hidden xs:inline sm:inline">Menu</span>
         </button>
 
         {/* Logo - Center */}
         <a 
           href="/" 
-          className="absolute left-1/2 -translate-x-1/2 flex items-center gap-2" 
+          className="absolute left-1/2 -translate-x-1/2 flex items-center gap-1.5 sm:gap-2" 
           data-testid="link-logo"
         >
-          <img src={logoSvg} alt="Uxoral" className="h-7 w-7" />
+          <img src={logoSvg} alt="Uxoral" className="h-6 w-6 sm:h-7 sm:w-7" />
           <span 
-            className="font-semibold text-lg text-black"
+            className="font-semibold text-base sm:text-lg text-black"
             style={{ fontFamily: "Inter, sans-serif" }}
           >
             Uxoral
@@ -40,7 +40,7 @@ export function Header() {
         {/* Contact Button - Orange pill */}
         <a
           href="#contact"
-          className="bg-[#FF531F] text-white px-5 py-2.5 rounded-full font-medium text-sm hover:bg-[#e64a1a] transition-colors"
+          className="bg-[#FF531F] text-white px-3 sm:px-5 py-2 sm:py-2.5 rounded-full font-medium text-xs sm:text-sm hover:bg-[#e64a1a] transition-colors"
           style={{ fontFamily: "Inter, sans-serif" }}
           data-testid="link-contact-header"
         >
