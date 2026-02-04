@@ -115,7 +115,7 @@ export function Testimonials() {
 
           {/* Navigation */}
           <div className="flex items-center justify-between mt-8 pt-8 border-t border-gray-200">
-            <div className="flex gap-2">
+            <div className="flex gap-2" data-testid="testimonial-pagination-dots">
               {testimonials.map((_, i) => (
                 <button
                   key={i}

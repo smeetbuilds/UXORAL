@@ -32,16 +32,16 @@ export function Hero() {
       {/* Background UXORAL text - positioned behind images */}
       <div 
         className="absolute inset-0 flex items-center justify-center pointer-events-none select-none"
-        style={{ top: "20%" }}
+        style={{ top: "15%" }}
       >
         <motion.div
           style={{ opacity }}
-          className="flex items-center justify-center gap-[1vw] md:gap-[2vw]"
+          className="flex items-center justify-center"
         >
           {"UXORAL".split("").map((letter, i) => (
             <span 
               key={i}
-              className="text-[18vw] md:text-[15vw] lg:text-[14vw] font-bold text-[#f0f0f0] leading-none"
+              className="text-[20vw] md:text-[18vw] lg:text-[16vw] font-bold text-[#f5f5f5] leading-none tracking-[0.05em]"
               style={{ fontFamily: "Inter, sans-serif" }}
             >
               {letter}
@@ -69,7 +69,7 @@ export function Hero() {
       {/* Hero Image Gallery - 4 images arranged like reference */}
       <motion.div
         style={{ scale, y, opacity }}
-        className="relative z-10 flex items-end justify-center gap-0 mt-[-2vw] md:mt-[-3vw]"
+        className="relative z-10 flex items-end justify-center mt-[-1vw] md:mt-[-2vw]"
         data-testid="hero-image-gallery"
       >
         {/* Image 1 - Helmet (leftmost, rotated left) */}
@@ -77,12 +77,12 @@ export function Hero() {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.6 }}
-          className="relative rounded-2xl md:rounded-3xl overflow-hidden shadow-lg"
+          className="relative rounded-xl md:rounded-2xl overflow-hidden"
           style={{ 
-            width: "clamp(60px, 12vw, 140px)",
-            height: "clamp(90px, 18vw, 210px)",
-            transform: "rotate(-12deg) translateY(20px)",
-            marginRight: "-8px",
+            width: "clamp(70px, 13vw, 160px)",
+            height: "clamp(100px, 20vw, 240px)",
+            transform: "rotate(-10deg) translateY(15px)",
+            marginRight: "-12px",
             zIndex: 1
           }}
         >
@@ -98,12 +98,12 @@ export function Hero() {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.6 }}
-          className="relative rounded-2xl md:rounded-3xl overflow-hidden shadow-lg"
+          className="relative rounded-xl md:rounded-2xl overflow-hidden"
           style={{ 
-            width: "clamp(60px, 12vw, 140px)",
-            height: "clamp(90px, 18vw, 210px)",
-            transform: "rotate(-6deg) translateY(10px)",
-            marginRight: "-8px",
+            width: "clamp(70px, 13vw, 160px)",
+            height: "clamp(100px, 20vw, 240px)",
+            transform: "rotate(-5deg) translateY(8px)",
+            marginRight: "-10px",
             zIndex: 2
           }}
         >
@@ -119,10 +119,10 @@ export function Hero() {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1, duration: 0.6 }}
-          className="relative rounded-2xl md:rounded-3xl overflow-hidden shadow-xl"
+          className="relative rounded-xl md:rounded-2xl overflow-hidden"
           style={{ 
-            width: "clamp(90px, 17vw, 200px)",
-            height: "clamp(130px, 25vw, 290px)",
+            width: "clamp(100px, 18vw, 220px)",
+            height: "clamp(140px, 28vw, 340px)",
             zIndex: 10
           }}
         >
@@ -138,12 +138,12 @@ export function Hero() {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.6 }}
-          className="relative rounded-2xl md:rounded-3xl overflow-hidden shadow-lg"
+          className="relative rounded-xl md:rounded-2xl overflow-hidden"
           style={{ 
-            width: "clamp(60px, 12vw, 140px)",
-            height: "clamp(90px, 18vw, 210px)",
-            transform: "rotate(6deg) translateY(10px)",
-            marginLeft: "-8px",
+            width: "clamp(70px, 13vw, 160px)",
+            height: "clamp(100px, 20vw, 240px)",
+            transform: "rotate(8deg) translateY(12px)",
+            marginLeft: "-10px",
             zIndex: 2
           }}
         >
