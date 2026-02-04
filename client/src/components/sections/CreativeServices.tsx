@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import caretRight from "@/assets/images/caret-right.webp";
+import { ArrowRight } from "lucide-react";
 
 const services = [
   {
@@ -49,21 +49,21 @@ export function CreativeServices() {
   const activeService = services.find((s) => s.id === activeTab);
 
   return (
-    <section id="services" ref={ref} className="py-20 md:py-32 px-4 md:px-8">
+    <section id="services" ref={ref} className="py-20 md:py-32 px-4 md:px-8 bg-background">
       <div className="max-w-7xl mx-auto">
         <div className="mb-12 md:mb-16">
-          <span className="text-sm text-muted-foreground mb-4 block">// Featured Work</span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+          <span className="text-sm text-muted-foreground mb-4 block" data-testid="text-services-label">// Featured Work</span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6" data-testid="text-services-heading">
             Creative Services
           </h2>
-          <p className="text-muted-foreground max-w-2xl">
+          <p className="text-muted-foreground max-w-2xl" data-testid="text-services-description">
             We build the next in commerce on Shopify. From strategy to design, development to retention, we've got you covered. 9+ years of experience, 200+ stores launched, 60+ experts and we're your partner from discovery to launch and beyond.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
-          {/* Tabs */}
-          <div className="flex flex-col gap-2">
+          {/* Tabs - Left Side */}
+          <div className="flex flex-col gap-1">
             {services.map((service, i) => (
               <motion.button
                 key={service.id}
@@ -76,12 +76,12 @@ export function CreativeServices() {
                 }`}
                 data-testid={`button-service-${service.id}`}
               >
-                <span className={`text-sm font-medium ${
+                <span className={`text-sm font-medium min-w-[28px] ${
                   activeTab === service.id ? "text-primary" : "text-muted-foreground"
                 }`}>
                   {service.number}
                 </span>
-                <span className={`text-xl md:text-2xl font-semibold ${
+                <span className={`text-lg md:text-xl lg:text-2xl font-semibold ${
                   activeTab === service.id ? "text-foreground" : "text-muted-foreground"
                 }`}>
                   {service.title}
@@ -90,37 +90,41 @@ export function CreativeServices() {
             ))}
           </div>
 
-          {/* Content */}
-          <motion.div
-            key={activeTab}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3 }}
-            className="bg-muted/30 rounded-2xl p-6 md:p-8"
-          >
-            <div className="flex flex-wrap gap-2 mb-6">
-              {activeService?.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="px-3 py-1 text-xs font-medium bg-background rounded-full border border-border"
-                  data-testid={`tag-service-${tag.toLowerCase().replace(/\s+/g, '-')}`}
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
+          {/* Content - Right Side */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTab}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.3 }}
+              className="bg-muted/40 rounded-2xl p-6 md:p-8"
+              data-testid="panel-service-content"
+            >
+              <div className="flex flex-wrap gap-2 mb-6">
+                {activeService?.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-3 py-1.5 text-xs font-medium bg-background rounded-full border border-border"
+                    data-testid={`tag-service-${tag.toLowerCase().replace(/\s+/g, '-')}`}
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
 
-            <p className="text-muted-foreground mb-8 leading-relaxed">
-              {activeService?.description}
-            </p>
+              <p className="text-muted-foreground mb-8 leading-relaxed" data-testid="text-service-description">
+                {activeService?.description}
+              </p>
 
-            <Button variant="ghost" asChild className="gap-2 px-0" data-testid="link-learn-more">
-              <a href="#contact">
-                Learn More
-                <img src={caretRight} alt="" className="w-4 h-4" />
-              </a>
-            </Button>
-          </motion.div>
+              <Button variant="ghost" asChild className="gap-2 px-0 text-primary" data-testid="link-learn-more">
+                <a href="#contact">
+                  Learn More
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              </Button>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </section>

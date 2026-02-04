@@ -2,8 +2,8 @@ import { useState, useRef } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import user1 from "@/assets/images/user-1.webp";
-import user2 from "@/assets/images/user-2.webp";
+import user1 from "@/assets/images/user-image-1.webp";
+import user2 from "@/assets/images/user-image-2.webp";
 
 const testimonials = [
   {
@@ -41,14 +41,14 @@ export function Testimonials() {
   const prev = () => setCurrent((c) => (c - 1 + testimonials.length) % testimonials.length);
 
   return (
-    <section ref={ref} className="py-20 md:py-32 px-4 md:px-8">
+    <section ref={ref} className="py-20 md:py-32 px-4 md:px-8 bg-background">
       <div className="max-w-7xl mx-auto">
         <div className="mb-12 md:mb-16">
-          <span className="text-sm text-muted-foreground mb-4 block">// TESTIMONIALS</span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold">
+          <span className="text-sm text-muted-foreground mb-4 block" data-testid="text-testimonials-label">// TESTIMONIALS</span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold" data-testid="text-testimonials-heading">
             Trusted Brands Worldwide
           </h2>
-          <p className="text-muted-foreground mt-4 max-w-2xl">
+          <p className="text-muted-foreground mt-4 max-w-2xl" data-testid="text-testimonials-description">
             We build the next in commerce on Shopify. From strategy to design, development to retention, we've got you covered. 9+ years of experience, 200+ stores launched.
           </p>
         </div>
@@ -56,7 +56,8 @@ export function Testimonials() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          className="relative bg-muted/30 rounded-3xl p-6 md:p-12"
+          className="relative bg-muted/30 rounded-3xl p-6 md:p-10 lg:p-12"
+          data-testid="section-testimonial-content"
         >
           <AnimatePresence mode="wait">
             <motion.div
@@ -65,10 +66,11 @@ export function Testimonials() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -50 }}
               transition={{ duration: 0.3 }}
-              className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center"
+              className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center"
             >
+              {/* Quote and Author */}
               <div>
-                <blockquote className="text-xl md:text-2xl lg:text-3xl font-medium leading-relaxed mb-8">
+                <blockquote className="text-xl md:text-2xl lg:text-3xl font-medium leading-relaxed mb-8" data-testid={`text-testimonial-quote-${current}`}>
                   "{testimonials[current].quote}"
                 </blockquote>
 
@@ -76,21 +78,24 @@ export function Testimonials() {
                   <img
                     src={testimonials[current].image}
                     alt={testimonials[current].name}
-                    className="w-14 h-14 rounded-full object-cover"
+                    className="w-14 h-14 rounded-full object-cover border-2 border-border"
+                    data-testid={`img-testimonial-avatar-${current}`}
                   />
                   <div>
-                    <p className="font-semibold">{testimonials[current].name}</p>
-                    <p className="text-sm text-muted-foreground">{testimonials[current].role}</p>
-                    <p className="text-xs text-muted-foreground">{testimonials[current].location}</p>
+                    <p className="font-semibold text-lg" data-testid={`text-testimonial-name-${current}`}>{testimonials[current].name}</p>
+                    <p className="text-sm text-muted-foreground" data-testid={`text-testimonial-role-${current}`}>{testimonials[current].role}</p>
+                    <p className="text-xs text-muted-foreground" data-testid={`text-testimonial-location-${current}`}>{testimonials[current].location}</p>
                   </div>
                 </div>
               </div>
 
-              <div className="hidden lg:block aspect-square rounded-2xl overflow-hidden">
+              {/* Large Image */}
+              <div className="hidden lg:block aspect-square max-w-md rounded-2xl overflow-hidden">
                 <img
                   src={testimonials[current].image}
                   alt=""
                   className="w-full h-full object-cover"
+                  data-testid={`img-testimonial-large-${current}`}
                 />
               </div>
             </motion.div>
@@ -104,7 +109,7 @@ export function Testimonials() {
                   key={i}
                   onClick={() => setCurrent(i)}
                   className={`w-3 h-3 rounded-full ${
-                    i === current ? "bg-primary" : "bg-muted"
+                    i === current ? "bg-primary" : "bg-muted-foreground/30"
                   }`}
                   data-testid={`button-testimonial-dot-${i}`}
                   aria-label={`Go to testimonial ${i + 1}`}

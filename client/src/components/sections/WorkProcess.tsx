@@ -5,22 +5,22 @@ const steps = [
   {
     number: "1",
     title: "Discovery",
-    description: "We dive deep into your brand, audience, and goals to understand your unique needs.",
+    description: "We dive deep into your brand, audience, and goals to",
   },
   {
     number: "2",
     title: "Strategy & Design",
-    description: "We craft a clear direction and design experiences that align creativity with business objectives.",
+    description: "We craft a clear direction and design experiences that align creativity",
   },
   {
     number: "3",
     title: "Build & Launch",
-    description: "Our team brings the vision to life with precision, testing every detail before launch.",
+    description: "Our team brings the vision to life with precision, testing every detail.",
   },
   {
     number: "4",
     title: "Optimize & Scale",
-    description: "We measure performance, refine continuously, and help your product grow and scale.",
+    description: "We measure performance, refine continuously, and help your product",
   },
 ];
 
@@ -32,8 +32,8 @@ export function WorkProcess() {
     <section ref={ref} className="py-20 md:py-32 px-4 md:px-8 bg-muted/30">
       <div className="max-w-7xl mx-auto">
         <div className="mb-12 md:mb-16">
-          <span className="text-sm text-muted-foreground mb-4 block">// WORKING PROCESS</span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold">
+          <span className="text-sm text-muted-foreground mb-4 block" data-testid="text-process-label">// WORKING PROCESS</span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold" data-testid="text-process-heading">
             Let's See Our Work Process
           </h2>
         </div>
@@ -45,18 +45,16 @@ export function WorkProcess() {
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: i * 0.15, duration: 0.5 }}
-              className="bg-background rounded-2xl p-6 relative group"
+              className="bg-background rounded-2xl p-6 relative"
               data-testid={`card-process-${step.number}`}
             >
-              <div className="absolute -top-4 -left-2 w-12 h-12 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-xl font-bold shadow-lg">
+              <div className="w-10 h-10 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-lg font-bold mb-4">
                 {step.number}
               </div>
-              <div className="pt-6">
-                <h3 className="text-xl font-bold mb-3">{step.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {step.description}
-                </p>
-              </div>
+              <h3 className="text-xl font-bold mb-3" data-testid={`text-process-title-${step.number}`}>{step.title}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed" data-testid={`text-process-desc-${step.number}`}>
+                {step.description}
+              </p>
             </motion.div>
           ))}
         </div>
