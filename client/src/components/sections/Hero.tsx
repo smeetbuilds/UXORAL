@@ -1,20 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import heroHelmet from "@/assets/images/hero-helmet.webp";
-import heroChocolate from "@/assets/images/hero-chocolate.webp";
-import heroSunglasses from "@/assets/images/hero-sunglasses.webp";
-import user1 from "@/assets/images/user-1.webp";
+import heroImage1 from "@/assets/images/hero-image-1.webp";
+import heroImage2 from "@/assets/images/hero-image-2.webp";
+import heroImage3 from "@/assets/images/hero-image-3.webp";
+import heroImage4 from "@/assets/images/hero-image-4.webp";
 import testimonial1 from "@/assets/images/testimonial-1.webp";
 import testimonial2 from "@/assets/images/testimonial-2.webp";
 import testimonial3 from "@/assets/images/testimonial-3.webp";
 import clutchLogo from "@/assets/images/clutch-logo.webp";
-
-const heroImages = [
-  { src: heroHelmet, alt: "Futuristic helmet", rotate: -6 },
-  { src: heroChocolate, alt: "Chocolate bar", rotate: -3 },
-  { src: user1, alt: "Portrait 1", rotate: 0, featured: true },
-  { src: heroSunglasses, alt: "Yellow sunglasses", rotate: 3 },
-];
 
 export function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -23,10 +16,10 @@ export function Hero() {
     offset: ["start start", "end start"],
   });
 
-  const letterSpacing = useTransform(scrollYProgress, [0, 0.5], [0, 30]);
-  const opacity = useTransform(scrollYProgress, [0.3, 0.6], [1, 0]);
-  const imageScale = useTransform(scrollYProgress, [0, 0.5], [1, 0.8]);
-  const imageY = useTransform(scrollYProgress, [0, 0.5], [0, 100]);
+  const letterSpacing = useTransform(scrollYProgress, [0, 0.3], [0, 40]);
+  const opacity = useTransform(scrollYProgress, [0.2, 0.5], [1, 0]);
+  const imageScale = useTransform(scrollYProgress, [0, 0.4], [1, 0.85]);
+  const imageY = useTransform(scrollYProgress, [0, 0.4], [0, 80]);
 
   const [spacing, setSpacing] = useState(0);
 
@@ -38,62 +31,134 @@ export function Hero() {
   return (
     <section
       ref={containerRef}
-      className="relative min-h-[120vh] flex flex-col items-center justify-start pt-24 md:pt-32 overflow-hidden"
+      className="relative min-h-[110vh] flex flex-col items-center justify-start pt-20 md:pt-28 overflow-hidden bg-background"
+      data-testid="section-hero"
     >
       {/* Background UXORAL text */}
-      <motion.div
-        style={{ opacity }}
-        className="absolute top-[28%] left-0 right-0 flex justify-center items-center pointer-events-none select-none z-0"
-      >
-        <span className="text-[18vw] font-bold text-muted/20 tracking-[0.2em]">
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
+        <motion.span 
+          style={{ opacity }}
+          className="text-[25vw] md:text-[20vw] font-bold text-[#f5f5f5] dark:text-[#1a1a1a] tracking-[0.05em] whitespace-nowrap"
+        >
           UXORAL
-        </span>
-      </motion.div>
+        </motion.span>
+      </div>
 
-      {/* Main Heading */}
+      {/* Main Heading with letter spacing animation */}
       <motion.h1
         style={{ opacity }}
-        className="relative z-10 text-center font-bold text-hero-mobile md:text-hero px-4"
+        className="relative z-10 text-center font-bold text-[12vw] sm:text-[10vw] md:text-[8vw] lg:text-[7vw] leading-[1.1] px-4 mb-4"
+        data-testid="text-hero-heading"
       >
-        <span style={{ letterSpacing: `${spacing}px` }}>We build the next</span>
+        <span 
+          className="inline-block"
+          style={{ letterSpacing: `${spacing * 0.1}em` }}
+        >
+          W
+        </span>
+        <span 
+          className="inline-block"
+          style={{ letterSpacing: `${spacing * 0.05}em` }}
+        >
+          e
+        </span>
+        <span className="inline-block" style={{ width: `${8 + spacing * 0.3}px` }}></span>
+        <span 
+          className="inline-block"
+          style={{ letterSpacing: `${spacing * 0.05}em` }}
+        >
+          build
+        </span>
+        <span className="inline-block" style={{ width: `${8 + spacing * 0.3}px` }}></span>
+        <span 
+          className="inline-block"
+          style={{ letterSpacing: `${spacing * 0.05}em` }}
+        >
+          the
+        </span>
+        <span className="inline-block" style={{ width: `${8 + spacing * 0.3}px` }}></span>
+        <span 
+          className="inline-block"
+          style={{ letterSpacing: `${spacing * 0.05}em` }}
+        >
+          next
+        </span>
       </motion.h1>
 
-      {/* Hero Image Gallery */}
+      {/* Hero Image Gallery - 4 images arranged like reference */}
       <motion.div
         style={{ scale: imageScale, y: imageY, opacity }}
-        className="relative z-10 flex items-end justify-center gap-1 sm:gap-2 md:gap-3 mt-4 md:mt-6 px-2"
+        className="relative z-10 flex items-end justify-center mt-2 md:mt-4 px-4"
+        data-testid="hero-image-gallery"
       >
-        {heroImages.map((img, i) => (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, y: 50, rotate: img.rotate }}
-            animate={{ opacity: 1, y: 0, rotate: img.rotate }}
-            transition={{ delay: 0.2 + i * 0.1, duration: 0.6, ease: "easeOut" }}
-            className={`relative overflow-hidden shadow-2xl ${
-              img.featured
-                ? "w-28 h-40 sm:w-36 sm:h-52 md:w-44 md:h-64 lg:w-52 lg:h-72 rounded-2xl md:rounded-3xl z-10"
-                : "w-16 h-24 sm:w-24 sm:h-36 md:w-32 md:h-44 lg:w-36 lg:h-52 rounded-xl md:rounded-2xl"
-            }`}
-            style={{ 
-              zIndex: img.featured ? 10 : 5,
-              marginBottom: img.featured ? 0 : '10px'
-            }}
-          >
-            <img
-              src={img.src}
-              alt={img.alt}
-              className="w-full h-full object-cover"
-            />
-          </motion.div>
-        ))}
+        {/* Image 1 - Helmet/Orange jacket (leftmost) */}
+        <motion.div
+          initial={{ opacity: 0, y: 60, rotate: -8 }}
+          animate={{ opacity: 1, y: 0, rotate: -8 }}
+          transition={{ delay: 0.3, duration: 0.7, ease: "easeOut" }}
+          className="relative w-20 h-32 sm:w-28 sm:h-44 md:w-36 md:h-56 lg:w-44 lg:h-64 rounded-xl md:rounded-2xl overflow-hidden shadow-xl -mr-3 md:-mr-4 mb-4"
+          style={{ zIndex: 1 }}
+        >
+          <img
+            src={heroImage4}
+            alt="Person with futuristic helmet"
+            className="w-full h-full object-cover"
+          />
+        </motion.div>
+
+        {/* Image 2 - Chocolate (left of center) */}
+        <motion.div
+          initial={{ opacity: 0, y: 50, rotate: -4 }}
+          animate={{ opacity: 1, y: 0, rotate: -4 }}
+          transition={{ delay: 0.4, duration: 0.7, ease: "easeOut" }}
+          className="relative w-20 h-32 sm:w-28 sm:h-44 md:w-36 md:h-56 lg:w-44 lg:h-64 rounded-xl md:rounded-2xl overflow-hidden shadow-xl -mr-3 md:-mr-4 mb-2"
+          style={{ zIndex: 2 }}
+        >
+          <img
+            src={heroImage3}
+            alt="Chocolate bar"
+            className="w-full h-full object-cover"
+          />
+        </motion.div>
+
+        {/* Image 3 - Woman in red (center, featured - larger) */}
+        <motion.div
+          initial={{ opacity: 0, y: 40, rotate: 0 }}
+          animate={{ opacity: 1, y: 0, rotate: 0 }}
+          transition={{ delay: 0.2, duration: 0.7, ease: "easeOut" }}
+          className="relative w-28 h-44 sm:w-40 sm:h-60 md:w-52 md:h-72 lg:w-60 lg:h-80 rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl"
+          style={{ zIndex: 10 }}
+        >
+          <img
+            src={heroImage1}
+            alt="Portrait woman in red"
+            className="w-full h-full object-cover"
+          />
+        </motion.div>
+
+        {/* Image 4 - Yellow sunglasses (right of center) */}
+        <motion.div
+          initial={{ opacity: 0, y: 50, rotate: 4 }}
+          animate={{ opacity: 1, y: 0, rotate: 4 }}
+          transition={{ delay: 0.4, duration: 0.7, ease: "easeOut" }}
+          className="relative w-20 h-32 sm:w-28 sm:h-44 md:w-36 md:h-56 lg:w-44 lg:h-64 rounded-xl md:rounded-2xl overflow-hidden shadow-xl -ml-3 md:-ml-4 mb-2"
+          style={{ zIndex: 2 }}
+        >
+          <img
+            src={heroImage2}
+            alt="Person with yellow sunglasses"
+            className="w-full h-full object-cover"
+          />
+        </motion.div>
       </motion.div>
 
       {/* Subheading */}
       <motion.div
         style={{ opacity }}
-        className="relative z-10 mt-12 md:mt-16 text-center px-4"
+        className="relative z-10 mt-10 md:mt-14 text-center px-4"
+        data-testid="hero-subheading"
       >
-        <p className="text-lg md:text-xl font-medium text-foreground max-w-md mx-auto">
+        <p className="text-base sm:text-lg md:text-xl font-medium text-foreground max-w-md mx-auto leading-relaxed">
           The European Creative Agency developing
           <br />
           the future of commerce
@@ -103,7 +168,7 @@ export function Hero() {
       {/* Trust Indicators */}
       <motion.div
         style={{ opacity }}
-        className="relative z-10 mt-8 flex flex-wrap items-center justify-center gap-8"
+        className="relative z-10 mt-8 flex flex-wrap items-center justify-center gap-6 md:gap-10 px-4"
         data-testid="section-trust-indicators"
       >
         {/* Founders */}
@@ -139,7 +204,7 @@ export function Hero() {
           <div className="flex flex-col">
             <span className="text-sm font-medium" data-testid="text-reviews-count">13 Reviews</span>
             <div className="flex text-primary text-xs" data-testid="text-reviews-stars">
-              {"★".repeat(5)}
+              {"★★★★★"}
             </div>
           </div>
         </div>

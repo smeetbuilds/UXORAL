@@ -1,40 +1,67 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import futuristicHelmet from "@/assets/images/futuristic-helmet.webp";
 import brandTest1 from "@/assets/images/brand-testimonial-1.webp";
 import brandTest2 from "@/assets/images/brand-testimonial-2.webp";
 import brandTest3 from "@/assets/images/brand-testimonial-3.webp";
 
-function AnimatedCounter({ value, suffix = "" }: { value: number; suffix?: string }) {
+function SlotDigit({ digit, delay = 0 }: { digit: string; delay?: number }) {
+  const [currentDigit, setCurrentDigit] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(true);
+  const targetDigit = parseInt(digit) || 0;
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const [count, setCount] = useState(0);
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
 
   useEffect(() => {
-    if (isInView) {
-      let start = 0;
-      const duration = 2000;
-      const increment = value / (duration / 16);
-      
-      const timer = setInterval(() => {
-        start += increment;
-        if (start >= value) {
-          setCount(value);
-          clearInterval(timer);
-        } else {
-          setCount(Math.floor(start));
+    if (!isInView) return;
+    
+    const timeout = setTimeout(() => {
+      let count = 0;
+      const interval = setInterval(() => {
+        count++;
+        setCurrentDigit(prev => (prev + 1) % 10);
+        
+        if (count > 15 + Math.random() * 10) {
+          clearInterval(interval);
+          setCurrentDigit(targetDigit);
+          setIsAnimating(false);
         }
-      }, 16);
-
-      return () => clearInterval(timer);
-    }
-  }, [isInView, value]);
+      }, 50);
+      
+      return () => clearInterval(interval);
+    }, delay);
+    
+    return () => clearTimeout(timeout);
+  }, [isInView, targetDigit, delay]);
 
   return (
-    <div ref={ref} className="flex items-baseline">
-      <span className="text-5xl md:text-6xl lg:text-7xl font-bold">{count}</span>
-      <span className="text-3xl md:text-4xl font-bold text-primary">{suffix}</span>
+    <div ref={ref} className="relative h-[1em] w-[0.6em] overflow-hidden">
+      <AnimatePresence mode="popLayout">
+        <motion.span
+          key={currentDigit}
+          initial={{ y: isAnimating ? -20 : 0, opacity: isAnimating ? 0.5 : 1 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: 20, opacity: 0.5 }}
+          transition={{ duration: 0.1 }}
+          className="absolute inset-0 flex items-center justify-center"
+        >
+          {currentDigit}
+        </motion.span>
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function SlotNumber({ value, suffix = "" }: { value: string; suffix?: string }) {
+  const digits = value.split("");
+  
+  return (
+    <div className="flex items-baseline text-5xl md:text-6xl lg:text-7xl font-bold">
+      {digits.map((digit, i) => (
+        <SlotDigit key={i} digit={digit} delay={i * 100} />
+      ))}
+      <span className="text-3xl md:text-4xl font-bold text-primary ml-1">{suffix}</span>
     </div>
   );
 }
@@ -44,86 +71,90 @@ export function Stats() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="about" ref={ref} className="py-20 md:py-32 px-4 md:px-8">
+    <section id="about" ref={ref} className="py-20 md:py-32 px-4 md:px-8 bg-background">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-8 mb-16">
-          <div>
-            <span className="text-sm text-muted-foreground mb-4 block">// Featured Work</span>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold">
+        <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 mb-16">
+          <div className="lg:max-w-xl">
+            <span className="text-sm text-muted-foreground mb-4 block" data-testid="text-section-label">// Featured Work</span>
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight" data-testid="text-stats-heading">
               We Strive to Innovate
             </h2>
           </div>
-          <div className="md:max-w-md">
-            <p className="text-muted-foreground mb-6">
+          <div className="lg:max-w-md lg:pt-8">
+            <p className="text-muted-foreground mb-6" data-testid="text-stats-description">
               Solid Strategy aligned with business needs and robust data analysis are fundamental ingredients to extract actionable insights
             </p>
-            <Button variant="outline" asChild className="rounded-full" data-testid="link-become-client">
+            <Button variant="outline" asChild className="rounded-full px-6" data-testid="link-become-client">
               <a href="#contact">
-                <span className="text-primary">+</span> Become a Client
+                <span className="text-primary mr-2">+</span> Become a Client
               </a>
             </Button>
           </div>
         </div>
 
         {/* Brands Worldwide */}
-        <div className="flex items-center gap-4 mb-8">
+        <div className="flex items-center gap-4 mb-4">
           <div className="flex -space-x-2">
-            <img src={brandTest1} alt="Brand" className="w-8 h-8 rounded-full border-2 border-background object-cover" />
-            <img src={brandTest2} alt="Brand" className="w-8 h-8 rounded-full border-2 border-background object-cover" />
-            <img src={brandTest3} alt="Brand" className="w-8 h-8 rounded-full border-2 border-background object-cover" />
+            <img src={brandTest1} alt="Brand" className="w-8 h-8 rounded-full border-2 border-background object-cover" data-testid="img-brand-1" />
+            <img src={brandTest2} alt="Brand" className="w-8 h-8 rounded-full border-2 border-background object-cover" data-testid="img-brand-2" />
+            <img src={brandTest3} alt="Brand" className="w-8 h-8 rounded-full border-2 border-background object-cover" data-testid="img-brand-3" />
           </div>
-          <span className="text-sm font-medium">200+ Brands Worldwide</span>
+          <span className="text-sm font-medium" data-testid="text-brands-count">200+ Brands Worldwide</span>
         </div>
 
-        <p className="text-muted-foreground max-w-lg mb-16">
+        <p className="text-muted-foreground max-w-lg mb-16" data-testid="text-platform-description">
           Our platform feels faster, smoother, and just works better and intuitively. The engagement metrics don't lie.
         </p>
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
           {/* Client Satisfaction */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 40 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.1 }}
+            transition={{ delay: 0.1, duration: 0.6 }}
             className="relative"
+            data-testid="stat-client-satisfaction"
           >
-            <AnimatedCounter value={94} suffix="%" />
-            <p className="text-muted-foreground mt-2">Client Satisfaction</p>
+            <SlotNumber value="94" suffix="%" />
+            <p className="text-muted-foreground mt-3 text-lg">Client Satisfaction</p>
           </motion.div>
 
           {/* Stats with Image */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 40 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.2 }}
-            className="relative flex flex-col items-start"
+            transition={{ delay: 0.2, duration: 0.6 }}
+            className="relative"
+            data-testid="stat-global-awards"
           >
-            <div className="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-4">
+            <div className="w-full aspect-[4/3] rounded-2xl overflow-hidden mb-6">
               <img
                 src={futuristicHelmet}
                 alt="Futuristic design"
                 className="w-full h-full object-cover"
+                data-testid="img-futuristic-helmet"
               />
             </div>
-            <AnimatedCounter value={240} suffix="+" />
-            <p className="text-muted-foreground mt-2">Global Awards & Features</p>
-            <p className="text-xs text-muted-foreground mt-1">
+            <SlotNumber value="240" suffix="+" />
+            <p className="text-muted-foreground mt-3 text-lg">Global Awards & Features</p>
+            <p className="text-sm text-muted-foreground mt-2" data-testid="text-awards-description">
               250+ testimonial with trusted by YC-backed, VC-funded, a16z, Sequoia
             </p>
           </motion.div>
 
           {/* Global Projects */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 40 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.3 }}
+            transition={{ delay: 0.3, duration: 0.6 }}
             className="relative"
+            data-testid="stat-global-projects"
           >
-            <AnimatedCounter value={54} suffix="K+" />
-            <p className="text-muted-foreground mt-2">Global Project</p>
-            <Button variant="outline" asChild className="mt-6 rounded-full" data-testid="link-available-work">
+            <SlotNumber value="54" suffix="K+" />
+            <p className="text-muted-foreground mt-3 text-lg">Global Project</p>
+            <Button variant="outline" asChild className="mt-8 rounded-full px-6" data-testid="link-available-work">
               <a href="#contact">Available For Work</a>
             </Button>
           </motion.div>
