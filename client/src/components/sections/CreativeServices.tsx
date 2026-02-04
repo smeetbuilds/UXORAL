@@ -1,0 +1,128 @@
+import { useState, useRef } from "react";
+import { motion, useInView } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import caretRight from "@/assets/images/caret-right.webp";
+
+const services = [
+  {
+    id: "web-design",
+    number: "01",
+    title: "Web Design",
+    tags: ["Landing", "Brochure Site", "Corporate Website", "E-Commerce", "Web 3.0", "UI/UX Design"],
+    description: "We create world-class websites using modern design practices. Mobile-first websites and web experiences are essential to the success of your web project. While maintaining bespoke originality, our team will focus on responsive design and optimize your website for any device and interface. Your new website will attract desirable target audiences, boost engagement, drive sales, and increase the brand value of your business.",
+  },
+  {
+    id: "branding",
+    number: "02",
+    title: "Branding",
+    tags: ["Corporate", "Beauty", "F&B", "Web 3.0", "Hospitality", "Re-Branding"],
+    description: "Our branding team will excel at presenting your business in its best light. Whether you're looking to attract a new set of eyes, rekindle an old client base, or simply refine your business's identity - our creatives will formulate the optimal corporate identity, collateral designs, and brand guidelines unique to your company's needs. Armed with your new bespoke brand - you will now be able to captivate engaged new audiences and capitalize on your company's full potential.",
+  },
+  {
+    id: "graphic-design",
+    number: "03",
+    title: "Graphic Design",
+    tags: ["Print Graphics", "Conference Event Branding", "Deck Designs", "Digital Brand Collateral", "Social Media Designs"],
+    description: "Our branding team will excel at presenting your business in its best light. Whether you're looking to attract a new set of eyes, rekindle an old client base, or simply refine your business's identity - our creatives will formulate the optimal corporate identity, collateral designs, and brand guidelines unique to your company's needs.",
+  },
+  {
+    id: "packaging",
+    number: "04",
+    title: "Packaging Design",
+    tags: ["Consumer Good Packaging", "Merchandise Packaging", "Beverage Packaging", "Startup Product Packaging"],
+    description: "Experienced with top-grade packaging design for a wide range of products from consumer goods to startup ideas. Your packaging design will exceed all expectations with fresh yet pragmatic design ideas realistic to produce by the creatives at DD.NYC®. Packaging design is what makes us fall in love with some of our favorite products. Make yours a favorite.",
+  },
+  {
+    id: "video",
+    number: "05",
+    title: "Video Production",
+    tags: ["Corporate Video Production", "Event Video Production", "Promotional Videos", "Post-Production & Editing"],
+    description: "Uxora specializes in video production since 2015 in Manhattan, our talented team leverages over 30 years of combined experience working with advertising agencies and brands to create exceptional visual narratives. We are dedicated to video excellence, crafting impactful content that authentically engages audiences and elevates brands.",
+  },
+];
+
+export function CreativeServices() {
+  const [activeTab, setActiveTab] = useState("web-design");
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  
+  const activeService = services.find((s) => s.id === activeTab);
+
+  return (
+    <section id="services" ref={ref} className="py-20 md:py-32 px-4 md:px-8">
+      <div className="max-w-7xl mx-auto">
+        <div className="mb-12 md:mb-16">
+          <span className="text-sm text-muted-foreground mb-4 block">// Featured Work</span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+            Creative Services
+          </h2>
+          <p className="text-muted-foreground max-w-2xl">
+            We build the next in commerce on Shopify. From strategy to design, development to retention, we've got you covered. 9+ years of experience, 200+ stores launched, 60+ experts and we're your partner from discovery to launch and beyond.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
+          {/* Tabs */}
+          <div className="flex flex-col gap-2">
+            {services.map((service, i) => (
+              <motion.button
+                key={service.id}
+                initial={{ opacity: 0, x: -20 }}
+                animate={isInView ? { opacity: 1, x: 0 } : {}}
+                transition={{ delay: i * 0.1 }}
+                onClick={() => setActiveTab(service.id)}
+                className={`flex items-center gap-4 p-4 rounded-xl text-left hover-elevate ${
+                  activeTab === service.id ? "bg-muted" : ""
+                }`}
+                data-testid={`button-service-${service.id}`}
+              >
+                <span className={`text-sm font-medium ${
+                  activeTab === service.id ? "text-primary" : "text-muted-foreground"
+                }`}>
+                  {service.number}
+                </span>
+                <span className={`text-xl md:text-2xl font-semibold ${
+                  activeTab === service.id ? "text-foreground" : "text-muted-foreground"
+                }`}>
+                  {service.title}
+                </span>
+              </motion.button>
+            ))}
+          </div>
+
+          {/* Content */}
+          <motion.div
+            key={activeTab}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3 }}
+            className="bg-muted/30 rounded-2xl p-6 md:p-8"
+          >
+            <div className="flex flex-wrap gap-2 mb-6">
+              {activeService?.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="px-3 py-1 text-xs font-medium bg-background rounded-full border border-border"
+                  data-testid={`tag-service-${tag.toLowerCase().replace(/\s+/g, '-')}`}
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <p className="text-muted-foreground mb-8 leading-relaxed">
+              {activeService?.description}
+            </p>
+
+            <Button variant="ghost" asChild className="gap-2 px-0" data-testid="link-learn-more">
+              <a href="#contact">
+                Learn More
+                <img src={caretRight} alt="" className="w-4 h-4" />
+              </a>
+            </Button>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}

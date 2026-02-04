@@ -9,6 +9,12 @@ export default {
         lg: ".5625rem", /* 9px */
         md: ".375rem", /* 6px */
         sm: ".1875rem", /* 3px */
+        "2xl": "1rem",
+        "3xl": "1.5rem",
+      },
+      fontSize: {
+        'hero': ['clamp(3rem, 10vw, 11.4rem)', { lineHeight: '0.95', letterSpacing: '-0.02em' }],
+        'hero-mobile': ['2.5rem', { lineHeight: '1', letterSpacing: '-0.02em' }],
       },
       colors: {
         // Flat / base colors (regular buttons)
@@ -96,10 +102,20 @@ export default {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        "marquee": {
+          "0%": { transform: "translateX(0%)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
+        "counter-roll": {
+          "0%": { transform: "translateY(0)" },
+          "100%": { transform: "translateY(-90%)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "marquee": "marquee 20s linear infinite",
+        "counter-roll": "counter-roll 2s ease-out forwards",
       },
     },
   },
