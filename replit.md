@@ -8,12 +8,21 @@ This is a pixel-perfect clone of the reference website at https://uxoral.webflow
 
 ## Recent Changes (Feb 2026)
 
-- Rebuilt Hero section with 4-image layout (helmet, chocolate, woman in center, sunglasses), UXORAL background text, and letter-spacing scroll animation
-- Implemented Stats section with slot-machine style rolling number animations (94%, 240+, 54K+)
-- Created Featured Work section with 3 project cards (Oster, Roland, Reddit) with hover effects
+- Rebuilt Hero section with 4-image layout (helmet, chocolate, woman in center, sunglasses), UXORAL background text, and working scroll-based letter-spacing animation using Framer Motion useTransform
+- Fixed Stats section slot-machine animation with race condition fix - digits now initialize with target value and animate when in view
+- Created Featured Work section with 3 project cards (Oster, Roland, Reddit) with gradient backgrounds
 - Built Creative Services section with 5 interactive tabs and AnimatePresence transitions
-- Added Work Process section with 4 animated step cards
+- Added Work Process section with 4 animated step cards with orange numbered circles
 - Implemented Testimonials carousel with navigation controls
+- Updated all sections to use explicit colors (#FF531F orange accent, white backgrounds, black text) and Inter font via inline styles
+- Fixed Header/SocialSidebar/ScrollIndicator/Marquee components to match reference design
+
+### Design System
+- **Primary Accent**: #FF531F (orange)
+- **Background**: White (#FFFFFF)
+- **Text**: Black for headings, gray-500/400 for muted text
+- **Font**: Inter (Google Fonts)
+- **Border Radius**: rounded-2xl/3xl for cards and images
 
 ## User Preferences
 

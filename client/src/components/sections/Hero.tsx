@@ -1,6 +1,5 @@
 import { useRef } from "react";
-import { motion, useScroll, useTransform, useMotionValueEvent } from "framer-motion";
-import { useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import heroHelmet from "@/assets/images/hero-helmet.webp";
 import heroChocolate from "@/assets/images/hero-chocolate.webp";
 import heroCenter from "@/assets/images/hero-center.webp";
@@ -12,98 +11,80 @@ import clutchLogo from "@/assets/images/clutch.webp";
 
 export function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [spacing, setSpacing] = useState(0);
   
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end start"],
   });
 
-  const letterSpacing = useTransform(scrollYProgress, [0, 0.3], [0, 50]);
-  const opacity = useTransform(scrollYProgress, [0.15, 0.45], [1, 0]);
-  const imageScale = useTransform(scrollYProgress, [0, 0.4], [1, 0.85]);
-  const imageY = useTransform(scrollYProgress, [0, 0.4], [0, 100]);
-
-  useMotionValueEvent(letterSpacing, "change", (latest) => {
-    setSpacing(latest);
-  });
+  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+  const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.85]);
+  const y = useTransform(scrollYProgress, [0, 0.5], [0, 100]);
+  const letterSpacing = useTransform(scrollYProgress, [0, 0.5], ["0em", "0.8em"]);
 
   return (
     <section
       ref={containerRef}
-      className="relative min-h-[120vh] flex flex-col items-center justify-start pt-16 md:pt-24 overflow-hidden bg-background"
-      style={{ position: "relative" }}
+      className="min-h-screen flex flex-col items-center justify-start pt-32 md:pt-36 lg:pt-40 overflow-hidden bg-white"
+      style={{ position: "relative", minHeight: "150vh" }}
       data-testid="section-hero"
     >
-      {/* Background UXORAL text - individual letters positioned behind images */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden" style={{ top: "15%" }}>
+      {/* Background UXORAL text - positioned behind images */}
+      <div 
+        className="absolute inset-0 flex items-center justify-center pointer-events-none select-none"
+        style={{ top: "20%" }}
+      >
         <motion.div
           style={{ opacity }}
-          className="flex items-center justify-center text-[20vw] md:text-[18vw] lg:text-[16vw] font-bold text-[#f0f0f0] dark:text-[#1a1a1a] tracking-[0.02em]"
+          className="flex items-center justify-center gap-[1vw] md:gap-[2vw]"
         >
-          <span>U</span>
-          <span>X</span>
-          <span>O</span>
-          <span>R</span>
-          <span>A</span>
-          <span>L</span>
+          {"UXORAL".split("").map((letter, i) => (
+            <span 
+              key={i}
+              className="text-[18vw] md:text-[15vw] lg:text-[14vw] font-bold text-[#f0f0f0] leading-none"
+              style={{ fontFamily: "Inter, sans-serif" }}
+            >
+              {letter}
+            </span>
+          ))}
         </motion.div>
       </div>
 
       {/* Main Heading with letter spacing animation */}
       <motion.h1
-        style={{ opacity }}
-        className="relative z-10 text-center font-bold text-[13vw] sm:text-[11vw] md:text-[9vw] lg:text-[8vw] leading-[1] px-4 mb-1"
+        style={{ opacity, letterSpacing }}
+        className="relative z-20 text-center font-bold leading-[0.95] px-4 text-[11vw] md:text-[9vw] lg:text-[8vw] text-black"
         data-testid="text-hero-heading"
       >
         <span 
-          className="inline-block"
-          style={{ letterSpacing: `${spacing * 0.08}em` }}
+          style={{ 
+            fontFamily: "Inter, sans-serif",
+            fontWeight: 700
+          }}
         >
-          W
-        </span>
-        <span 
-          className="inline-block"
-          style={{ letterSpacing: `${spacing * 0.04}em` }}
-        >
-          e
-        </span>
-        <span className="inline-block" style={{ width: `${10 + spacing * 0.5}px` }}></span>
-        <span 
-          className="inline-block"
-          style={{ letterSpacing: `${spacing * 0.04}em` }}
-        >
-          build
-        </span>
-        <span className="inline-block" style={{ width: `${10 + spacing * 0.5}px` }}></span>
-        <span 
-          className="inline-block"
-          style={{ letterSpacing: `${spacing * 0.04}em` }}
-        >
-          the
-        </span>
-        <span className="inline-block" style={{ width: `${10 + spacing * 0.5}px` }}></span>
-        <span 
-          className="inline-block"
-          style={{ letterSpacing: `${spacing * 0.04}em` }}
-        >
-          next
+          We build the next
         </span>
       </motion.h1>
 
       {/* Hero Image Gallery - 4 images arranged like reference */}
       <motion.div
-        style={{ scale: imageScale, y: imageY, opacity }}
-        className="relative z-10 flex items-end justify-center mt-0 px-4"
+        style={{ scale, y, opacity }}
+        className="relative z-10 flex items-end justify-center gap-0 mt-[-2vw] md:mt-[-3vw]"
         data-testid="hero-image-gallery"
       >
-        {/* Image 1 - Helmet/Orange jacket (leftmost) */}
+        {/* Image 1 - Helmet (leftmost, rotated left) */}
         <motion.div
-          initial={{ opacity: 0, y: 60, rotate: -8 }}
-          animate={{ opacity: 1, y: 0, rotate: -8 }}
-          transition={{ delay: 0.3, duration: 0.7, ease: "easeOut" }}
-          className="relative w-[18vw] h-[28vw] min-w-[70px] min-h-[110px] max-w-[160px] max-h-[250px] rounded-xl md:rounded-2xl overflow-hidden shadow-xl -mr-2 md:-mr-4 mb-6 md:mb-10"
-          style={{ zIndex: 1 }}
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2, duration: 0.6 }}
+          className="relative rounded-2xl md:rounded-3xl overflow-hidden shadow-lg"
+          style={{ 
+            width: "clamp(60px, 12vw, 140px)",
+            height: "clamp(90px, 18vw, 210px)",
+            transform: "rotate(-12deg) translateY(20px)",
+            marginRight: "-8px",
+            zIndex: 1
+          }}
         >
           <img
             src={heroHelmet}
@@ -112,13 +93,19 @@ export function Hero() {
           />
         </motion.div>
 
-        {/* Image 2 - Chocolate (left of center) */}
+        {/* Image 2 - Chocolate (left of center, slight rotation) */}
         <motion.div
-          initial={{ opacity: 0, y: 50, rotate: -4 }}
-          animate={{ opacity: 1, y: 0, rotate: -4 }}
-          transition={{ delay: 0.4, duration: 0.7, ease: "easeOut" }}
-          className="relative w-[18vw] h-[28vw] min-w-[70px] min-h-[110px] max-w-[160px] max-h-[250px] rounded-xl md:rounded-2xl overflow-hidden shadow-xl -mr-2 md:-mr-4 mb-3 md:mb-5"
-          style={{ zIndex: 2 }}
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3, duration: 0.6 }}
+          className="relative rounded-2xl md:rounded-3xl overflow-hidden shadow-lg"
+          style={{ 
+            width: "clamp(60px, 12vw, 140px)",
+            height: "clamp(90px, 18vw, 210px)",
+            transform: "rotate(-6deg) translateY(10px)",
+            marginRight: "-8px",
+            zIndex: 2
+          }}
         >
           <img
             src={heroChocolate}
@@ -127,28 +114,38 @@ export function Hero() {
           />
         </motion.div>
 
-        {/* Image 3 - Woman in red lace top (center, featured - larger) */}
+        {/* Image 3 - Woman in red (center, largest, no rotation) */}
         <motion.div
-          initial={{ opacity: 0, y: 40, rotate: 0 }}
-          animate={{ opacity: 1, y: 0, rotate: 0 }}
-          transition={{ delay: 0.2, duration: 0.7, ease: "easeOut" }}
-          className="relative w-[26vw] h-[38vw] min-w-[100px] min-h-[145px] max-w-[220px] max-h-[320px] rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl"
-          style={{ zIndex: 10 }}
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1, duration: 0.6 }}
+          className="relative rounded-2xl md:rounded-3xl overflow-hidden shadow-xl"
+          style={{ 
+            width: "clamp(90px, 17vw, 200px)",
+            height: "clamp(130px, 25vw, 290px)",
+            zIndex: 10
+          }}
         >
           <img
             src={heroCenter}
-            alt="Portrait woman in red"
+            alt="Woman in red lace top"
             className="w-full h-full object-cover"
           />
         </motion.div>
 
-        {/* Image 4 - Yellow sunglasses (right of center) */}
+        {/* Image 4 - Sunglasses (right of center, rotated right) */}
         <motion.div
-          initial={{ opacity: 0, y: 50, rotate: 4 }}
-          animate={{ opacity: 1, y: 0, rotate: 4 }}
-          transition={{ delay: 0.4, duration: 0.7, ease: "easeOut" }}
-          className="relative w-[18vw] h-[28vw] min-w-[70px] min-h-[110px] max-w-[160px] max-h-[250px] rounded-xl md:rounded-2xl overflow-hidden shadow-xl -ml-2 md:-ml-4 mb-3 md:mb-5"
-          style={{ zIndex: 2 }}
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3, duration: 0.6 }}
+          className="relative rounded-2xl md:rounded-3xl overflow-hidden shadow-lg"
+          style={{ 
+            width: "clamp(60px, 12vw, 140px)",
+            height: "clamp(90px, 18vw, 210px)",
+            transform: "rotate(6deg) translateY(10px)",
+            marginLeft: "-8px",
+            zIndex: 2
+          }}
         >
           <img
             src={heroSunglasses}
@@ -161,10 +158,13 @@ export function Hero() {
       {/* Subheading */}
       <motion.div
         style={{ opacity }}
-        className="relative z-10 mt-8 md:mt-12 text-center px-4"
+        className="relative z-20 mt-12 md:mt-16 text-center px-4"
         data-testid="hero-subheading"
       >
-        <p className="text-base sm:text-lg md:text-xl font-medium text-foreground max-w-md mx-auto leading-relaxed">
+        <p 
+          className="text-base md:text-lg lg:text-xl font-medium text-black max-w-md mx-auto leading-relaxed"
+          style={{ fontFamily: "Inter, sans-serif" }}
+        >
           The European Creative Agency developing
           <br />
           the future of commerce
@@ -174,7 +174,7 @@ export function Hero() {
       {/* Trust Indicators */}
       <motion.div
         style={{ opacity }}
-        className="relative z-10 mt-6 md:mt-8 flex flex-wrap items-center justify-center gap-6 md:gap-10 px-4"
+        className="relative z-20 mt-8 flex flex-wrap items-center justify-center gap-8 md:gap-12 px-4"
         data-testid="section-trust-indicators"
       >
         {/* Founders */}
@@ -183,63 +183,48 @@ export function Hero() {
             <img
               src={testimonial1}
               alt="Founder"
-              className="w-8 h-8 rounded-full border-2 border-background object-cover"
+              className="w-8 h-8 rounded-full border-2 border-white object-cover"
               data-testid="img-founder-1"
             />
             <img
               src={testimonial2}
               alt="Founder"
-              className="w-8 h-8 rounded-full border-2 border-background object-cover"
+              className="w-8 h-8 rounded-full border-2 border-white object-cover"
               data-testid="img-founder-2"
             />
             <img
               src={testimonial3}
               alt="Founder"
-              className="w-8 h-8 rounded-full border-2 border-background object-cover"
+              className="w-8 h-8 rounded-full border-2 border-white object-cover"
               data-testid="img-founder-3"
             />
           </div>
-          <span className="text-sm text-muted-foreground" data-testid="text-founders-count">
+          <span 
+            className="text-sm text-gray-600"
+            style={{ fontFamily: "Inter, sans-serif" }}
+            data-testid="text-founders-count"
+          >
             Loved by 500+ Founders
           </span>
         </div>
 
         {/* Clutch Reviews */}
         <div className="flex items-center gap-2" data-testid="trust-clutch">
-          <img src={clutchLogo} alt="Clutch" className="w-6 h-6" data-testid="img-clutch-logo" />
+          <img src={clutchLogo} alt="Clutch" className="w-5 h-5" data-testid="img-clutch-logo" />
           <div className="flex flex-col">
-            <span className="text-sm font-medium" data-testid="text-reviews-count">13 Reviews</span>
-            <div className="flex text-primary text-xs" data-testid="text-reviews-stars">
-              {"★★★★★"}
+            <span 
+              className="text-sm font-medium text-black"
+              style={{ fontFamily: "Inter, sans-serif" }}
+              data-testid="text-reviews-count"
+            >
+              13 Reviews
+            </span>
+            <div className="flex text-[#FF531F] text-xs" data-testid="text-reviews-stars">
+              ★★★★★
             </div>
           </div>
         </div>
       </motion.div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        style={{ opacity }}
-        className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 flex flex-col items-center gap-2"
-        data-testid="scroll-indicator"
-      >
-        <span className="text-xs text-muted-foreground writing-vertical-lr rotate-180" style={{ writingMode: "vertical-lr" }}>Scroll</span>
-        <div className="w-px h-12 bg-primary/50 relative">
-          <motion.div 
-            className="absolute top-0 left-0 w-full bg-primary"
-            style={{ height: "100%" }}
-            animate={{ scaleY: [0, 1, 0] }}
-            transition={{ repeat: Infinity, duration: 2 }}
-          />
-        </div>
-      </motion.div>
-
-      {/* Social links on left side */}
-      <div className="absolute left-4 md:left-8 top-1/3 flex flex-col gap-4" data-testid="social-links">
-        <a href="https://linkedin.com" className="text-xs text-muted-foreground hover:text-foreground" data-testid="link-linkedin">In</a>
-        <a href="https://facebook.com" className="text-xs text-muted-foreground hover:text-foreground" data-testid="link-facebook">Fb</a>
-        <a href="https://twitter.com" className="text-xs text-muted-foreground hover:text-foreground" data-testid="link-twitter">Tx</a>
-        <a href="https://youtube.com" className="text-xs text-muted-foreground hover:text-foreground" data-testid="link-youtube">Yt</a>
-      </div>
     </section>
   );
 }

@@ -1,21 +1,31 @@
 export function Marquee() {
-  const text = "[ Grow Fast ]";
-  const items = Array(20).fill(text);
-  
   return (
-    <div className="fixed top-0 left-0 right-0 z-30 overflow-hidden bg-background/95 backdrop-blur-sm py-2 border-b border-border/10">
-      <div className="animate-marquee flex whitespace-nowrap will-change-transform">
-        {items.map((item, i) => (
-          <span key={i} className="mx-6 md:mx-10 text-[10px] md:text-xs font-medium text-muted-foreground tracking-wide">
-            {item}
-          </span>
-        ))}
-        {items.map((item, i) => (
-          <span key={`dup-${i}`} className="mx-6 md:mx-10 text-[10px] md:text-xs font-medium text-muted-foreground tracking-wide">
-            {item}
-          </span>
-        ))}
+    <>
+      {/* Bottom left corner */}
+      <div 
+        className="fixed bottom-4 left-4 md:left-8 z-30 hidden md:block"
+        data-testid="marquee-left"
+      >
+        <span 
+          className="text-xs text-gray-400"
+          style={{ fontFamily: "Inter, sans-serif" }}
+        >
+          [ Grow Fast ]
+        </span>
       </div>
-    </div>
+      
+      {/* Bottom right corner */}
+      <div 
+        className="fixed bottom-4 right-4 md:right-8 z-30 hidden md:block"
+        data-testid="marquee-right"
+      >
+        <span 
+          className="text-xs text-gray-400"
+          style={{ fontFamily: "Inter, sans-serif" }}
+        >
+          [ Grow Fast ]
+        </span>
+      </div>
+    </>
   );
 }

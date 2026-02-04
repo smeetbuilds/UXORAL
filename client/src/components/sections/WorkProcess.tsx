@@ -29,11 +29,17 @@ export function WorkProcess() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section ref={ref} className="py-20 md:py-32 px-4 md:px-8 bg-muted/30">
+    <section 
+      ref={ref} 
+      className="py-20 md:py-32 px-4 md:px-8 bg-gray-50"
+      style={{ fontFamily: "Inter, sans-serif" }}
+    >
       <div className="max-w-7xl mx-auto">
         <div className="mb-12 md:mb-16">
-          <span className="text-sm text-muted-foreground mb-4 block" data-testid="text-process-label">// WORKING PROCESS</span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold" data-testid="text-process-heading">
+          <span className="text-sm text-gray-400 mb-4 block" data-testid="text-process-label">
+            // WORKING PROCESS
+          </span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-black" data-testid="text-process-heading">
             Let's See Our Work Process
           </h2>
         </div>
@@ -45,14 +51,16 @@ export function WorkProcess() {
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: i * 0.15, duration: 0.5 }}
-              className="bg-background rounded-2xl p-6 relative"
+              className="bg-white rounded-2xl p-6 relative"
               data-testid={`card-process-${step.number}`}
             >
-              <div className="w-10 h-10 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-lg font-bold mb-4">
+              <div className="w-10 h-10 bg-[#FF531F] text-white rounded-full flex items-center justify-center text-lg font-bold mb-4">
                 {step.number}
               </div>
-              <h3 className="text-xl font-bold mb-3" data-testid={`text-process-title-${step.number}`}>{step.title}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed" data-testid={`text-process-desc-${step.number}`}>
+              <h3 className="text-xl font-bold mb-3 text-black" data-testid={`text-process-title-${step.number}`}>
+                {step.title}
+              </h3>
+              <p className="text-sm text-gray-500 leading-relaxed" data-testid={`text-process-desc-${step.number}`}>
                 {step.description}
               </p>
             </motion.div>

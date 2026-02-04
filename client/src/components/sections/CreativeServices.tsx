@@ -1,7 +1,5 @@
 import { useState, useRef } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
 
 const services = [
   {
@@ -49,14 +47,21 @@ export function CreativeServices() {
   const activeService = services.find((s) => s.id === activeTab);
 
   return (
-    <section id="services" ref={ref} className="py-20 md:py-32 px-4 md:px-8 bg-background">
+    <section 
+      id="services" 
+      ref={ref} 
+      className="py-20 md:py-32 px-4 md:px-8 bg-white"
+      style={{ fontFamily: "Inter, sans-serif" }}
+    >
       <div className="max-w-7xl mx-auto">
         <div className="mb-12 md:mb-16">
-          <span className="text-sm text-muted-foreground mb-4 block" data-testid="text-services-label">// Featured Work</span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6" data-testid="text-services-heading">
+          <span className="text-sm text-gray-400 mb-4 block" data-testid="text-services-label">
+            // Featured Work
+          </span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-black" data-testid="text-services-heading">
             Creative Services
           </h2>
-          <p className="text-muted-foreground max-w-2xl" data-testid="text-services-description">
+          <p className="text-gray-500 max-w-2xl" data-testid="text-services-description">
             We build the next in commerce on Shopify. From strategy to design, development to retention, we've got you covered. 9+ years of experience, 200+ stores launched, 60+ experts and we're your partner from discovery to launch and beyond.
           </p>
         </div>
@@ -71,18 +76,18 @@ export function CreativeServices() {
                 animate={isInView ? { opacity: 1, x: 0 } : {}}
                 transition={{ delay: i * 0.1 }}
                 onClick={() => setActiveTab(service.id)}
-                className={`flex items-center gap-4 p-4 rounded-xl text-left hover-elevate ${
-                  activeTab === service.id ? "bg-muted" : ""
+                className={`flex items-center gap-4 p-4 rounded-xl text-left transition-colors ${
+                  activeTab === service.id ? "bg-gray-100" : "hover:bg-gray-50"
                 }`}
                 data-testid={`button-service-${service.id}`}
               >
                 <span className={`text-sm font-medium min-w-[28px] ${
-                  activeTab === service.id ? "text-primary" : "text-muted-foreground"
+                  activeTab === service.id ? "text-[#FF531F]" : "text-gray-400"
                 }`}>
                   {service.number}
                 </span>
                 <span className={`text-lg md:text-xl lg:text-2xl font-semibold ${
-                  activeTab === service.id ? "text-foreground" : "text-muted-foreground"
+                  activeTab === service.id ? "text-black" : "text-gray-400"
                 }`}>
                   {service.title}
                 </span>
@@ -98,14 +103,14 @@ export function CreativeServices() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.3 }}
-              className="bg-muted/40 rounded-2xl p-6 md:p-8"
+              className="bg-gray-50 rounded-2xl p-6 md:p-8"
               data-testid="panel-service-content"
             >
               <div className="flex flex-wrap gap-2 mb-6">
                 {activeService?.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-3 py-1.5 text-xs font-medium bg-background rounded-full border border-border"
+                    className="px-3 py-1.5 text-xs font-medium bg-white rounded-full border border-gray-200 text-gray-700"
                     data-testid={`tag-service-${tag.toLowerCase().replace(/\s+/g, '-')}`}
                   >
                     {tag}
@@ -113,16 +118,20 @@ export function CreativeServices() {
                 ))}
               </div>
 
-              <p className="text-muted-foreground mb-8 leading-relaxed" data-testid="text-service-description">
+              <p className="text-gray-500 mb-8 leading-relaxed" data-testid="text-service-description">
                 {activeService?.description}
               </p>
 
-              <Button variant="ghost" asChild className="gap-2 px-0 text-primary" data-testid="link-learn-more">
-                <a href="#contact">
-                  Learn More
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-              </Button>
+              <a 
+                href="#contact"
+                className="inline-flex items-center gap-2 text-[#FF531F] font-medium hover:underline"
+                data-testid="link-learn-more"
+              >
+                Learn More
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </a>
             </motion.div>
           </AnimatePresence>
         </div>
