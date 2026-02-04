@@ -25,8 +25,8 @@ export function Hero() {
   return (
     <section
       ref={containerRef}
-      className="relative min-h-screen flex flex-col items-center justify-start overflow-hidden bg-white"
-      style={{ minHeight: "130vh" }}
+      className="relative flex flex-col items-center justify-start overflow-hidden bg-white"
+      style={{ minHeight: "clamp(100vh, 100vh, 130vh)" }}
       data-testid="section-hero"
     >
       {/* Background UXORAL text - positioned behind images */}
@@ -57,7 +57,7 @@ export function Hero() {
       </div>
 
       {/* Content Container with proper vertical spacing */}
-      <div className="relative z-10 flex flex-col items-center w-full pt-28 sm:pt-32 md:pt-36 lg:pt-44 px-4 sm:px-6">
+      <div className="relative z-10 flex flex-col items-center w-full pt-24 sm:pt-28 md:pt-36 lg:pt-44 pb-12 sm:pb-16 md:pb-20 px-4 sm:px-6">
         
         {/* Main Heading with letter spacing animation */}
         <motion.h1
@@ -65,7 +65,7 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
           style={{ opacity, letterSpacing }}
-          className="relative z-20 text-center font-bold leading-[0.9] mb-6 sm:mb-8 md:mb-10"
+          className="relative z-20 text-center font-bold leading-[0.9] mb-4 sm:mb-6 md:mb-8"
           data-testid="text-hero-heading"
         >
           <span 
@@ -178,7 +178,7 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6, duration: 0.6 }}
           style={{ opacity }}
-          className="relative z-20 mt-10 sm:mt-12 md:mt-16 lg:mt-20 text-center"
+          className="relative z-20 mt-6 sm:mt-10 md:mt-14 lg:mt-18 text-center"
           data-testid="hero-subheading"
         >
           <p 
@@ -198,7 +198,7 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8, duration: 0.6 }}
           style={{ opacity }}
-          className="relative z-20 mt-8 sm:mt-10 md:mt-12 flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-10 md:gap-14"
+          className="relative z-20 mt-5 sm:mt-8 md:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 md:gap-12"
           data-testid="section-trust-indicators"
         >
           {/* Founders */}
