@@ -8,6 +8,16 @@ This is a pixel-perfect clone of the reference website at https://uxoral.webflow
 
 ## Recent Changes (Feb 2026)
 
+- **Mobile Responsiveness (Feb 4)**: Full mobile-first responsive design across all sections
+  - Hero: Responsive image sizing with clamp(), stacked trust indicators, compact mobile layout
+  - Header: Compact buttons with smaller padding/text, responsive logo sizing
+  - Stats: Grid layout (1-col xs → 2-col sm → 3-col md+), responsive typography
+  - Featured Work: Responsive card grid (1-col xs → 2-col sm+), smaller mobile padding
+  - Creative Services: Stacked tabs/content on mobile, responsive font sizes
+  - Work Process: 2-column grid on mobile, 4-column on large screens
+  - Testimonials: Smaller quote text, compact navigation, responsive author info
+  - Footer: 2-column grid on mobile for Company/Services, full-width sections
+  - Fixed elements (SocialSidebar, ScrollIndicator, Marquee) hidden on mobile (md: breakpoint)
 - Rebuilt Hero section with 4-image layout (helmet, chocolate, woman in center, sunglasses), UXORAL background text, and working scroll-based letter-spacing animation using Framer Motion useTransform
 - Fixed Stats section slot-machine animation with race condition fix - digits now initialize with target value and animate when in view
 - Created Featured Work section with 3 project cards (Oster, Roland, Reddit) with gradient backgrounds
