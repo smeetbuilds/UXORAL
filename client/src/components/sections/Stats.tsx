@@ -1,72 +1,105 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import futuristicHelmet from "@/assets/images/futuristic-helmet.webp";
 import testimonial1 from "@/assets/images/testimonial-1.webp";
 import testimonial2 from "@/assets/images/testimonial-2.webp";
 import testimonial3 from "@/assets/images/testimonial-3.webp";
 
-function SlotDigit({ digit, delay = 0 }: { digit: string; delay?: number }) {
+function AnimatedDigit({ digit, delay = 0 }: { digit: string; delay?: number }) {
   const targetDigit = parseInt(digit) || 0;
-  const [currentDigit, setCurrentDigit] = useState(targetDigit);
-  const [isAnimating, setIsAnimating] = useState(false);
+  const [displayDigit, setDisplayDigit] = useState(targetDigit);
+  const [isSpinning, setIsSpinning] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
-  const hasAnimated = useRef(false);
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const hasStarted = useRef(false);
+
+  const startAnimation = useCallback(() => {
+    if (hasStarted.current) return;
+    hasStarted.current = true;
+    setIsSpinning(true);
+
+    const totalSpins = 15 + Math.floor(Math.random() * 10);
+    let spinCount = 0;
+    let currentInterval = 40;
+
+    const spin = () => {
+      spinCount++;
+      setDisplayDigit(prev => (prev + 1) % 10);
+
+      if (spinCount >= totalSpins) {
+        setDisplayDigit(targetDigit);
+        setIsSpinning(false);
+        return;
+      }
+
+      // Ease out - slow down towards the end
+      if (spinCount > totalSpins - 6) {
+        currentInterval += 25;
+      } else if (spinCount > totalSpins - 10) {
+        currentInterval += 10;
+      }
+
+      setTimeout(spin, currentInterval);
+    };
+
+    setTimeout(spin, delay);
+  }, [targetDigit, delay]);
 
   useEffect(() => {
-    if (!isInView || hasAnimated.current) return;
-    hasAnimated.current = true;
-    setIsAnimating(true);
-    
-    const timeout = setTimeout(() => {
-      let count = 0;
-      const interval = setInterval(() => {
-        count++;
-        setCurrentDigit(prev => (prev + 1) % 10);
-        
-        if (count > 12 + Math.floor(Math.random() * 8)) {
-          clearInterval(interval);
-          setCurrentDigit(targetDigit);
-          setIsAnimating(false);
-        }
-      }, 60);
-      
-      return () => clearInterval(interval);
-    }, delay);
-    
-    return () => clearTimeout(timeout);
-  }, [isInView, targetDigit, delay]);
+    if (isInView) {
+      startAnimation();
+    }
+  }, [isInView, startAnimation]);
 
   return (
-    <div ref={ref} className="relative h-[1em] w-[0.6em] overflow-hidden" data-digit={currentDigit}>
+    <div 
+      ref={ref} 
+      className="relative h-[1.1em] w-[0.65em] overflow-hidden"
+    >
       <AnimatePresence mode="popLayout">
         <motion.span
-          key={currentDigit}
-          initial={{ y: isAnimating ? -20 : 0, opacity: isAnimating ? 0.5 : 1 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 20, opacity: 0.5 }}
-          transition={{ duration: 0.08 }}
-          className="absolute inset-0 flex items-center justify-center"
+          key={displayDigit}
+          initial={{ y: isSpinning ? "-100%" : 0, opacity: isSpinning ? 0.6 : 1, scale: isSpinning ? 0.9 : 1 }}
+          animate={{ y: 0, opacity: 1, scale: 1 }}
+          exit={{ y: "100%", opacity: 0.3, scale: 0.85 }}
+          transition={{ 
+            duration: isSpinning ? 0.06 : 0.3,
+            ease: isSpinning ? "linear" : [0.34, 1.56, 0.64, 1]
+          }}
+          className="absolute inset-0 flex items-center justify-center font-bold"
+          style={{
+            textShadow: isSpinning ? "0 2px 8px rgba(0,0,0,0.1)" : "none"
+          }}
         >
-          {currentDigit}
+          {displayDigit}
         </motion.span>
       </AnimatePresence>
     </div>
   );
 }
 
-function SlotNumber({ value, suffix = "" }: { value: string; suffix?: string }) {
+function AnimatedNumber({ value, suffix = "", testId }: { value: string; suffix?: string; testId?: string }) {
   const digits = value.split("");
   
   return (
     <div 
-      className="flex items-baseline text-5xl md:text-6xl lg:text-7xl font-bold text-black"
+      className="flex items-baseline text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-black tracking-tight"
       style={{ fontFamily: "Inter, sans-serif" }}
+      data-testid={testId}
     >
       {digits.map((digit, i) => (
-        <SlotDigit key={i} digit={digit} delay={i * 100} />
+        <AnimatedDigit key={i} digit={digit} delay={i * 120} />
       ))}
-      <span className="text-3xl md:text-4xl font-bold text-[#FF531F] ml-1">{suffix}</span>
+      <motion.span 
+        initial={{ opacity: 0, x: -10 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ delay: 0.8 + digits.length * 0.1, duration: 0.4 }}
+        className="text-2xl sm:text-3xl md:text-4xl font-bold ml-0.5 sm:ml-1"
+        style={{ color: "#FF531F" }}
+        data-testid={testId ? `${testId}-suffix` : undefined}
+      >
+        {suffix}
+      </motion.span>
     </div>
   );
 }
@@ -130,11 +163,11 @@ export function Stats() {
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.1, duration: 0.6 }}
+            transition={{ delay: 0.1, duration: 0.6, ease: "easeOut" }}
             className="relative"
             data-testid="stat-client-satisfaction"
           >
-            <SlotNumber value="94" suffix="%" />
+            <AnimatedNumber value="94" suffix="%" testId="number-satisfaction" />
             <p className="text-gray-500 mt-2 sm:mt-3 text-base sm:text-lg">Client Satisfaction</p>
           </motion.div>
 
@@ -142,7 +175,7 @@ export function Stats() {
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.2, duration: 0.6 }}
+            transition={{ delay: 0.2, duration: 0.6, ease: "easeOut" }}
             className="relative sm:col-span-2 md:col-span-1"
             data-testid="stat-global-awards"
           >
@@ -154,7 +187,7 @@ export function Stats() {
                 data-testid="img-futuristic-helmet"
               />
             </div>
-            <SlotNumber value="240" suffix="+" />
+            <AnimatedNumber value="240" suffix="+" testId="number-awards" />
             <p className="text-gray-500 mt-2 sm:mt-3 text-base sm:text-lg">Global Awards & Features</p>
             <p className="text-xs sm:text-sm text-gray-400 mt-1.5 sm:mt-2" data-testid="text-awards-description">
               250+ testimonial with trusted by YC-backed, VC-funded, a16z, Sequoia
@@ -165,11 +198,11 @@ export function Stats() {
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.3, duration: 0.6 }}
+            transition={{ delay: 0.3, duration: 0.6, ease: "easeOut" }}
             className="relative"
             data-testid="stat-global-projects"
           >
-            <SlotNumber value="54" suffix="K+" />
+            <AnimatedNumber value="54" suffix="K+" testId="number-projects" />
             <p className="text-gray-500 mt-2 sm:mt-3 text-base sm:text-lg">Global Project</p>
             <a 
               href="#contact"
